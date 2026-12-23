@@ -131,6 +131,12 @@ function chapterVideoMarkup(chapter) {
   return `<section id="chapter-video" class="lesson-video chapter-video"><p class="lesson-video-label">Video mở đầu · ${escape(meta)}</p><h2>${escape(title)}</h2><div class="video-frame lesson-video-frame"><video controls playsinline preload="metadata"${video.poster ? ` poster="${escape(video.poster)}"` : ''} aria-label="${escape(title)}"><source src="${escape(video.src)}" type="video/mp4">Trình duyệt của bạn không hỗ trợ phát video. <a href="${escape(video.src)}">Tải video MP4 để xem trực tiếp.</a></video></div>${video.description ? `<p class="lesson-video-desc">${escape(video.description)}</p>` : ''}</section>`;
 }
 
+const MICRO_CH2_VIDEO = { src: 'video/cung-cau-20s.mp4', poster: 'video/poster.webp' };
+
+function embeddedVideoMarkup(video) {
+  return `<section id="chapter-video" class="chapter-video chapter-video-minimal"><div class="video-frame"><video controls playsinline preload="metadata"${video.poster ? ` poster="${escape(video.poster)}"` : ''} aria-label="Video minh họa"><source src="${escape(video.src)}" type="video/mp4"></video></div></section>`;
+}
+
 function lessonPartMarkup(lesson, index, chapter, total) {
   const objectives = lesson.learningObjectives || [];
   const formulas = lesson.formulas || [];
@@ -350,6 +356,7 @@ function renderChapter() {
   const totalMinutes = chapterLessons.reduce((sum, lesson) => sum + (Number(lesson.estimatedMinutes) || 0), 0);
   const objectives = [...new Set(chapterLessons.flatMap(lesson => lesson.learningObjectives || []))];
   const video = chapter.video?.src ? chapter.video : null;
+  const chapterEmbeddedVideo = !video && courseId === 'microeconomics' && chapter.id === 'micro-ch02' ? MICRO_CH2_VIDEO : null;
   const courseName = course?.title || courseTitle(courseId);
   document.title = `Chương ${chapter.number}: ${chapter.title} | EconPlay`;
 
@@ -372,11 +379,12 @@ ${objectives.length ? `<div class="chapter-objectives"><h2>Mục tiêu học t�
 
   const tocItems = [];
   if (video) tocItems.push({ anchor: 'chapter-video', icon: '▶', label: 'Video mở đầu', kind: 'video' });
+  else if (chapterEmbeddedVideo) tocItems.push({ anchor: 'chapter-video', icon: '▶', label: 'Video minh họa', kind: 'video' });
   chapterLessons.forEach((lesson, i) => tocItems.push({ anchor: lesson.id, icon: String(i + 1), label: lesson.title, kind: 'lesson', lessonId: lesson.id }));
   tocItems.push({ anchor: 'chapter-summary', icon: '✓', label: 'Tổng kết chương', kind: 'summary' });
   if (tocTarget) tocTarget.innerHTML = `<details class="chapter-toc-panel" open><summary>Mục lục chương</summary><nav class="chapter-toc-list" id="chapter-toc-links" aria-label="Mục lục chương">${tocItems.map(item => `<a href="#${escape(item.anchor)}" data-toc-target="${escape(item.anchor)}" class="toc-link toc-${item.kind}"><span class="toc-num" aria-hidden="true">${escape(item.icon)}</span><span class="toc-label">${escape(item.label)}</span>${item.kind === 'lesson' ? `<i class="toc-status" data-toc-status="${escape(item.lessonId)}" aria-hidden="true"></i>` : ''}</a>`).join('')}</nav></details>`;
 
-  content.innerHTML = `${video ? chapterVideoMarkup(chapter) : ''}${chapterLessons.map((lesson, index) => lessonPartMarkup(lesson, index, chapter, chapterLessons.length)).join('\n')}${chapterSummaryMarkup(chapter, courseId, chapterLessons, { prev, next })}`;
+  content.innerHTML = `${video ? chapterVideoMarkup(chapter) : chapterEmbeddedVideo ? embeddedVideoMarkup(chapterEmbeddedVideo) : ''}${chapterLessons.map((lesson, index) => lessonPartMarkup(lesson, index, chapter, chapterLessons.length)).join('\n')}${chapterSummaryMarkup(chapter, courseId, chapterLessons, { prev, next })}`;
 
   chapterLessons.forEach(lesson => {
     const root = document.getElementById(lesson.id);
