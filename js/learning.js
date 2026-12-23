@@ -106,7 +106,7 @@ function renderLesson() {
   const sections = lesson.sections || [];
   document.querySelector('#lesson-sidebar-content').innerHTML = `<p class="eyebrow"><a class="text-link" href="student-course.html?id=${lesson.courseId}">← ${escape(lesson.courseId === 'microeconomics' ? 'Kinh tế vi mô' : 'Kinh tế vĩ mô')}</a></p><h2>Chương ${chapter.number}: ${escape(chapter.title)}</h2><ol>${siblings.map((item, i) => `<li class="${item.id === id ? 'current' : ''}"><a href="student-lesson.html?id=${item.id}">${i + 1}. ${escape(item.title)}</a></li>`).join('')}</ol>`;
 
-  const introVideo = index === 0 && chapter.video?.src ? chapterVideoMarkup(chapter) : '';
+  const introVideo = chapter.video?.src && (index === 0 || chapter.video.placement === 'all-lessons') ? chapterVideoMarkup(chapter) : '';
   const tocItems = [];
   if (introVideo) tocItems.push(['chapter-video', 'Video mở đầu']);
   tocItems.push(['objectives', 'Mục tiêu']);

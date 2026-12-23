@@ -251,7 +251,7 @@ for (const chapter of chaptersOut) {
   if (JSON.stringify(chapter.video) !== JSON.stringify(chapterIndex.get(chapter.id)?.video)) fail(`chapters.json ${chapter.id}: video không khớp curriculum.json`);
 }
 
-// Optional chapter intro video (rendered at the top of the chapter's first lesson)
+// Optional chapter intro video (top of the chapter's first lesson, or every lesson when placement is "all-lessons")
 for (const course of curriculum) {
   for (const chapter of course.chapters) {
     if (!chapter.video) continue;
@@ -261,6 +261,7 @@ for (const course of curriculum) {
     if (typeof video.poster !== 'string' || !/^video\/[a-z0-9-]+\.webp$/.test(video.poster)) fail(`${where}: poster phải là tệp .webp trong thư mục video/`);
     if (!video.title) fail(`${where}: thiếu title`);
     if (!Number.isFinite(video.durationSeconds) || video.durationSeconds <= 0 || video.durationSeconds > 60) fail(`${where}: durationSeconds không hợp lệ`);
+    if (video.placement !== undefined && video.placement !== 'all-lessons') fail(`${where}: placement không hợp lệ (chỉ hỗ trợ "all-lessons")`);
     for (const file of [video.src, video.poster]) if (typeof file === 'string' && !existsSync(path.join(root, file))) fail(`${where}: thiếu tệp ${file}`);
     if (!byChapter.get(chapter.id)?.length) fail(`${where}: chương chưa có bài học để gắn video`);
   }
