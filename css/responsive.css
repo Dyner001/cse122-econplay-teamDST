@@ -24,6 +24,20 @@
   .home-page .hero-photo-card { right: 5px; bottom: -34px; width: 145px; }
   .video-layout, .video-home__grid { grid-template-columns: 1fr; }
   .student-dashboard-page .student-photo-banner,.teacher-dashboard-page .teacher-photo-banner { min-height: 205px; }
+  .student-chapter-page .chapter-shell { padding-top: 22px; padding-bottom: 72px; }
+  .student-chapter-page .chapter-hero { padding: 24px 22px; }
+  .student-chapter-page .chapter-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .student-chapter-page .chapter-toc { position: static; max-height: none; overflow: visible; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .student-chapter-page .chapter-toc-panel { border: 1px solid var(--color-line); border-radius: 14px; background: #fff; overflow: hidden; }
+  .student-chapter-page .chapter-toc-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 12px 16px; color: var(--color-primary); font: 600 16px var(--font-serif); cursor: pointer; list-style: none; }
+  .student-chapter-page .chapter-toc-panel > summary::-webkit-details-marker { display: none; }
+  .student-chapter-page .chapter-toc-panel > summary::after { content: "▾"; color: var(--color-secondary); font-size: 15px; transition: transform .15s; }
+  .student-chapter-page .chapter-toc-panel[open] > summary::after { transform: rotate(180deg); }
+  .student-chapter-page .chapter-toc-title { display: none; }
+  .student-chapter-page .chapter-toc-list { padding: 4px 10px 12px; border-top: 1px solid var(--color-line); }
+  .student-chapter-page .toc-link { min-height: 44px; padding: 10px 8px; font-size: 14px; }
+  .student-chapter-page .toc-num { font-size: 16px; }
+  .student-chapter-page .chapter-objectives ul { columns: 1; }
 }
 
 @media (max-width: 600px) {
@@ -69,8 +83,11 @@
   .admin-user-management-page .admin-toolbar input { grid-column: auto; }
   .admin-dashboard-page .role-row { grid-template-columns: 95px 1fr 28px; gap: 8px; }
   .student-courses-page .course-grid { grid-template-columns:1fr; }
-  .student-course-page .chapter-accordion summary { grid-template-columns:1fr auto; }
-  .student-course-page .chapter-accordion summary>span { grid-column:1/-1; }
+  .student-course-page .chapter-accordion summary { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .student-course-page .chapter-accordion summary>span { grid-column: 1 / -1; }
+  .student-course-page .chapter-accordion summary>strong,
+  .student-course-page .chapter-accordion summary>small { grid-column: 1; }
+  .student-course-page .chapter-accordion summary .chapter-study-button { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
   .student-lesson-page .lesson-shell { display:block; padding:20px 16px 55px; }
   .student-lesson-page .lesson-sidebar { position:static; max-height:none; margin-bottom:22px; }
   .student-lesson-page .lesson-navigation { flex-direction:column; }
@@ -99,4 +116,27 @@
   .sim-game-controls { grid-template-columns: 1fr; }
   .sim-classify-actions .button { flex: 1 1 100%; text-align: left; }
   .lesson-keypoints { padding: 12px 12px 12px 28px; }
+  .student-chapter-page .chapter-shell { padding: 16px 12px 76px; }
+  .student-chapter-page .chapter-hero { padding: 20px 16px; border-radius: 14px; }
+  .student-chapter-page .chapter-hero .workspace-title { font-size: 29px; line-height: 1.2; }
+  .student-chapter-page .chapter-desc { font-size: 15px; }
+  .student-chapter-page .chapter-content > section { padding: 20px 15px; border-radius: 14px; }
+  .student-chapter-page .chapter-content > #chapter-video { padding: 18px 14px; }
+  .student-chapter-page .chapter-lesson > h2 { font-size: 25px; }
+  .student-chapter-page .chapter-lesson h3, .student-chapter-page .chapter-summary h3 { font-size: 20px; }
+  .student-chapter-page .chapter-lesson .lesson-simulation { padding: 16px 12px; }
+  .student-chapter-page .chapter-lesson .lesson-example,
+  .student-chapter-page .chapter-lesson .lesson-check,
+  .student-chapter-page .chapter-lesson .lesson-exercise { padding: 14px 12px; }
+  .student-chapter-page .lesson-exercise summary { min-height: 44px; }
+  .student-chapter-page .lesson-complete-row { flex-direction: column; align-items: stretch; }
+  .student-chapter-page .lesson-complete-btn,
+  .student-chapter-page .chapter-complete-btn { width: 100%; text-align: center; justify-content: center; }
+  .student-chapter-page .chapter-pagination { grid-template-columns: 1fr; }
+  .student-chapter-page .chapter-nav-placeholder { display: none; }
+  .student-chapter-page .chapter-nav-card { min-height: 58px; }
+  .student-chapter-page .chapter-nav-next { text-align: left; }
+  .student-chapter-page .chapter-summary-progress { padding: 14px 12px; }
+  .student-chapter-page .back-to-top { right: 12px; bottom: 12px; min-height: 44px; padding: 10px 14px; }
+  .dashboard-course-progress-head { flex-direction: column; gap: 2px; }
 }
