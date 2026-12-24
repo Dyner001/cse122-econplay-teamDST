@@ -39,7 +39,7 @@ Trạng thái mô tả mức độ thể hiện trong mã nguồn hiện tại. 
 | 1 | Dashboard học tập | `student-dashboard.html` | Hiển thị tổng quan học tập, tiến độ/hoạt động gần đây và đường dẫn tới công cụ học. | LÊ VĂN SƠN | Thử nghiệm |
 | 2 | Danh sách giáo trình | `student-courses.html` | Hiển thị các khóa Kinh tế vi mô và Kinh tế vĩ mô cùng tiến độ bài có nội dung. | LÊ VĂN SƠN | Đang phát triển |
 | 3 | Chi tiết khóa học | `student-course.html` | Hiển thị mục tiêu, tiến độ và các chương; chương chưa có bài chi tiết được đánh dấu đang phát triển. | LÊ VĂN SƠN | Đang phát triển |
-| 4 | Chương học | `student-chapter.html` | Trang học duy nhất cho mỗi chương: đầu chương, mục lục cuộn nội bộ, toàn bộ bài học (mục tiêu, khái niệm, công thức, ví dụ, mô phỏng, câu hỏi kiểm tra, bài tập, tóm tắt), tổng kết chương và tiến độ. `student-lesson.html?id=...` chuyển hướng tới đúng anchor của bài trong trang chương. | LÊ VĂN SƠN | Thử nghiệm |
+| 4 | Bài học | `student-lesson.html` | Trình bày nội dung bài, ví dụ, mô phỏng, câu hỏi, bài tập và tiến độ hoàn thành. | LÊ VĂN SƠN | Đang phát triển |
 | 5 | Biểu đồ cung cầu | `student-graph.html` | Điều chỉnh tham số và quan sát đường cung, cầu cùng điểm cân bằng. | LÊ VĂN SƠN | Thử nghiệm |
 | 6 | Mô phỏng chính sách thị trường | `student-market-sim.html` | Mô phỏng tác động của thuế, trợ cấp, giá trần và giá sàn lên thị trường. | LÊ VĂN SƠN | Thử nghiệm |
 | 7 | Bài tập kinh tế | `student-exercise.html` | Làm câu hỏi trắc nghiệm và nhận phản hồi/kết quả. | LÊ VĂN SƠN | Thử nghiệm |

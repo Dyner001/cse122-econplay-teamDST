@@ -3,7 +3,6 @@ import { calculateEquilibrium, setupGraph } from './graph.js';
 import { setupSimulation } from './simulation.js';
 import { setupExercise, renderResults } from './exercise.js';
 import { normalizeText } from './storage.js';
-import { setupTextNormalization } from './text-normalization.js';
 import { setupTeacher } from './teacher.js';
 import { setupAdmin } from './admin.js';
 import { setupStudentDashboard } from './dashboard.js';
@@ -22,7 +21,8 @@ function renderHeader() {
   const teacherLinks = user?.role === 'teacher' ? '<a href="teacher-concept-manage.html">Khái niệm</a><a href="teacher-sim-build.html">Mô phỏng</a><a href="teacher-exercise-build.html">Bài tập</a><a href="teacher-grading.html">Chấm bài</a>' : '';
   const adminLinks = user?.role === 'admin' ? '<a href="admin-user-management.html">Người dùng</a><a href="admin-config.html">Cấu hình</a>' : '';
   const guestLinks = user ? '' : `<a class="${page === 'home' ? 'active' : ''}" href="index.html">Trang chủ</a><a class="${page === 'about' ? 'active' : ''}" href="about.html">Giới thiệu</a><a class="${page === 'preview' ? 'active' : ''}" href="visitor-preview.html">Khám phá</a>`;
-  target.innerHTML = normalizeText(`<header class="site-header"><div class="container header-inner"><a class="brand" href="${user ? dashboardForRole(user.role) : 'index.html'}"><span class="brand-mark">E</span><span>Econ<span>Play</span></span></a><nav class="main-nav" aria-label="Điều hướng chính">${guestLinks}${learningLinks}${teacherLinks}${adminLinks}</nav><div class="header-actions">${user ? `<a class="text-button dashboard-link" href="${dashboardForRole(user.role)}">Dashboard</a>${accountMenuMarkup(user)}` : '<a class="text-button" href="login.html">Đăng nhập</a><a class="button button-primary" href="register.html">Đăng ký <span>→</span></a>'}</div><button class="mobile-menu" id="mobile-menu" type="button" aria-label="Mở menu">☰</button></div></header>`);
+  const videoLink = `<a class="${page === 'video' ? 'active' : ''}" href="video-cung-cau.html">Video</a>`;
+  target.innerHTML = normalizeText(`<header class="site-header"><div class="container header-inner"><a class="brand" href="${user ? dashboardForRole(user.role) : 'index.html'}"><span class="brand-mark">E</span><span>Econ<span>Play</span></span></a><nav class="main-nav" aria-label="Điều hướng chính">${guestLinks}${videoLink}${learningLinks}${teacherLinks}${adminLinks}</nav><div class="header-actions">${user ? `<a class="text-button dashboard-link" href="${dashboardForRole(user.role)}">Dashboard</a>${accountMenuMarkup(user)}` : '<a class="text-button" href="login.html">Đăng nhập</a><a class="button button-primary" href="register.html">Đăng ký <span>→</span></a>'}</div><button class="mobile-menu" id="mobile-menu" type="button" aria-label="Mở menu">☰</button></div></header>`);
   setupAccountMenu();
   document.querySelector('#logout-button')?.addEventListener('click', logout);
   document.querySelector('#mobile-menu')?.addEventListener('click', () => { document.querySelector('.main-nav').classList.toggle('open'); document.querySelector('.header-actions').classList.toggle('open'); });
@@ -50,11 +50,23 @@ function protectAuthenticatedPage() {
 
 function renderFooter() {
   const target = document.querySelector('[data-component="footer"]');
-  if (target) target.innerHTML = normalizeText('<footer class="site-footer"><div class="container footer-inner"><span class="footer-copy">© 2026 EconPlay · Học để hiểu sâu hơn.</span><div class="footer-links"><a href="about.html">Về EconPlay</a><a href="visitor-preview.html">Khám phá</a><a href="login.html">Đăng nhập</a></div></div></footer>');
+  if (target) target.innerHTML = normalizeText('<footer class="site-footer"><div class="container footer-inner"><span class="footer-copy">© 2026 EconPlay · Học để hiểu sâu hơn.</span><div class="footer-links"><a href="about.html">Về EconPlay</a><a href="visitor-preview.html">Khám phá</a><a href="video-cung-cau.html">Video</a><a href="login.html">Đăng nhập</a></div></div></footer>');
 }
 
 function showError(form, field, message) { const input = form.elements[field]; input?.classList.add('invalid'); const error = form.querySelector(`[data-error-for="${field}"]`); if (error) error.textContent = message; }
 function clearErrors(form) { form.querySelectorAll('.invalid').forEach(input => input.classList.remove('invalid')); form.querySelectorAll('.field-error').forEach(error => { error.textContent = ''; }); }
+
+function normalizeStaticText() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach(node => { node.nodeValue = normalizeText(node.nodeValue); });
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(element => {
+    ['placeholder', 'aria-label', 'title'].forEach(attribute => {
+      if (element.hasAttribute(attribute)) element.setAttribute(attribute, normalizeText(element.getAttribute(attribute)));
+    });
+  });
+}
 
 function setupLogin() {
   const form = document.querySelector('#login-form'); if (!form) return;
@@ -122,7 +134,7 @@ protectRolePage();
 protectAuthenticatedPage();
 renderHeader(); renderFooter(); setupLogin(); setupRegister(); setupPreview();
 document.addEventListener('econplay:user-updated', renderHeader);
-setupTextNormalization();
+normalizeStaticText();
 setupRoleCards(); setupProfilePage();
 setupGraph();
 setupSimulation();

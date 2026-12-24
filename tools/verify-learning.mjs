@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -43,7 +42,7 @@ const chapterOrder = new Map();
 for (const course of curriculum) {
   const order = [];
   for (const chapter of course.chapters) {
-    chapterIndex.set(chapter.id, { courseId: course.courseId, number: chapter.number, title: chapter.title, video: chapter.video });
+    chapterIndex.set(chapter.id, { courseId: course.courseId, number: chapter.number, title: chapter.title });
     order.push(chapter.id);
   }
   chapterOrder.set(course.courseId, order);
@@ -248,23 +247,6 @@ for (const chapter of chaptersOut) {
   const items = byChapter.get(chapter.id) || [];
   if (!Array.isArray(chapter.lessonIds) || chapter.lessonIds.join(',') !== items.map(lesson => lesson.id).join(',')) fail(`chapters.json ${chapter.id}: lessonIds không khớp lessons.json`);
   if (chapter.courseId !== chapterIndex.get(chapter.id)?.courseId) fail(`chapters.json ${chapter.id}: courseId sai`);
-  if (JSON.stringify(chapter.video) !== JSON.stringify(chapterIndex.get(chapter.id)?.video)) fail(`chapters.json ${chapter.id}: video không khớp curriculum.json`);
-}
-
-// Optional chapter intro video (top of the chapter's first lesson, or every lesson when placement is "all-lessons")
-for (const course of curriculum) {
-  for (const chapter of course.chapters) {
-    if (!chapter.video) continue;
-    const video = chapter.video;
-    const where = `${chapter.id}.video`;
-    if (typeof video.src !== 'string' || !/^video\/[a-z0-9-]+\.mp4$/.test(video.src)) fail(`${where}: src phải là tệp .mp4 trong thư mục video/`);
-    if (typeof video.poster !== 'string' || !/^video\/[a-z0-9-]+\.webp$/.test(video.poster)) fail(`${where}: poster phải là tệp .webp trong thư mục video/`);
-    if (!video.title) fail(`${where}: thiếu title`);
-    if (!Number.isFinite(video.durationSeconds) || video.durationSeconds <= 0 || video.durationSeconds > 60) fail(`${where}: durationSeconds không hợp lệ`);
-    if (video.placement !== undefined && video.placement !== 'all-lessons') fail(`${where}: placement không hợp lệ (chỉ hỗ trợ "all-lessons")`);
-    for (const file of [video.src, video.poster]) if (typeof file === 'string' && !existsSync(path.join(root, file))) fail(`${where}: thiếu tệp ${file}`);
-    if (!byChapter.get(chapter.id)?.length) fail(`${where}: chương chưa có bài học để gắn video`);
-  }
 }
 if (sourceIssues.length) for (const issue of sourceIssues) warnings.push(issue);
 

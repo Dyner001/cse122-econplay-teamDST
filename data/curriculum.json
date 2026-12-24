@@ -6,14 +6,7 @@
         "number": 1,
         "title": "Tổng quan về kinh tế học",
         "description": "Kinh tế học nghiên cứu lựa chọn trong điều kiện khan hiếm; học cách phân tích chi phí cơ hội, đánh đổi và đường giới hạn khả năng sản xuất.",
-        "id": "micro-ch01",
-        "video": {
-          "src": "video/chi-phi-co-hoi-20s.mp4",
-          "poster": "video/chi-phi-co-hoi-poster.webp",
-          "title": "Chi phí cơ hội: một giờ rảnh nên dùng thế nào?",
-          "description": "Video 3D 20 giây minh họa chi phí cơ hội: một sinh viên chọn học ở thư viện và bỏ qua ca làm quán cà phê trị giá 30.000 VND.",
-          "durationSeconds": 20
-        }
+        "id": "micro-ch01"
       },
       {
         "number": 2,
@@ -78,15 +71,7 @@
         "number": 1,
         "title": "Tổng quan kinh tế vĩ mô",
         "description": "Giới thiệu mục tiêu ổn định giá, việc làm và tăng trưởng; phân biệt chỉ tiêu tổng thể với quyết định của từng thị trường.",
-        "id": "macro-ch01",
-        "video": {
-          "src": "video/giam-chi-tieu-20s.mp4",
-          "poster": "video/giam-chi-tieu-poster.webp",
-          "title": "Khi mọi người cùng giảm chi tiêu",
-          "description": "Video 3D 20 giây minh họa cách nhìn toàn bộ nền kinh tế: từ một quán cà phê đến tăng trưởng, giá cả, việc làm, nghịch lý tiết kiệm và phân biệt thực chứng với chuẩn tắc.",
-          "durationSeconds": 20,
-          "placement": "all-lessons"
-        }
+        "id": "macro-ch01"
       },
       {
         "number": 2,
