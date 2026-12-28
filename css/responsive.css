@@ -22,6 +22,7 @@
   .student-lesson-page .lesson-shell { grid-template-columns:210px minmax(0,1fr); }
   .student-lesson-page .lesson-toc { display:none; }
   .home-page .hero-photo-card { right: 5px; bottom: -34px; width: 145px; }
+  .video-layout, .video-home__grid { grid-template-columns: 1fr; }
   .student-dashboard-page .student-photo-banner,.teacher-dashboard-page .teacher-photo-banner { min-height: 205px; }
 }
 
@@ -82,6 +83,10 @@
   .visitor-preview-page .market-image-band>div { order:2; }
   .visitor-preview-page .market-image-band img { order:1; }
   .home-page .hero-photo-card img { height:82px; }
+  .video-page .page-hero { padding-top: 70px; padding-bottom: 40px; }
+  .video-panel, .video-aside { padding: 18px; }
+  .scene-timeline li { grid-template-columns: 1fr; gap: 10px; }
+  .scene-time { justify-self: start; }
 }
 
 @media (max-width: 600px) {
