@@ -62,12 +62,13 @@ function barChart({ bars = [], yLabel = '' }) {
   return `<svg class="market-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ cột ${escape(yLabel)}"><path d="M${L} ${T}V${B}H${R}" fill="none" stroke="currentColor" stroke-width="2"/>${marks}<line x1="${L}" y1="${zeroY}" x2="${R}" y2="${zeroY}" stroke="currentColor" stroke-width="1.5"/>${rects}<text x="${L - 36}" y="${T - 4}" class="chart-tick">${escape(yLabel)}</text></svg>`;
 }
 
-function controlsMarkup(params, values) {
+function controlsMarkup(params, values, prefix) {
   return params.map(param => {
+    const inputId = `${prefix}-${param.id}`;
     if (param.type === 'select') {
-      return `<label for="sim-${param.id}">${escape(param.label)}</label><select class="select-field" id="sim-${param.id}" data-sim-input="${param.id}">${param.options.map(option => `<option value="${escape(option.value)}" ${String(option.value) === String(values[param.id]) ? 'selected' : ''}>${escape(option.label)}</option>`).join('')}</select>`;
+      return `<label for="${escape(inputId)}">${escape(param.label)}</label><select class="select-field" id="${escape(inputId)}" data-sim-input="${param.id}">${param.options.map(option => `<option value="${escape(option.value)}" ${String(option.value) === String(values[param.id]) ? 'selected' : ''}>${escape(option.label)}</option>`).join('')}</select>`;
     }
-    return `<label for="sim-${param.id}">${escape(param.label)}: <strong data-sim-output="${param.id}">${round(values[param.id], param.step < 1 ? 2 : 0)}${escape(param.unit || '')}</strong></label><input id="sim-${param.id}" type="range" data-sim-input="${param.id}" min="${param.min}" max="${param.max}" step="${param.step}" value="${values[param.id]}">`;
+    return `<label for="${escape(inputId)}">${escape(param.label)}: <strong data-sim-output="${param.id}">${round(values[param.id], param.step < 1 ? 2 : 0)}${escape(param.unit || '')}</strong></label><input id="${escape(inputId)}" type="range" data-sim-input="${param.id}" min="${param.min}" max="${param.max}" step="${param.step}" value="${values[param.id]}">`;
   }).join('');
 }
 
@@ -446,38 +447,45 @@ function marketShiftMeta(title) {
   };
 }
 
-function classifyMarkup(sim) {
+function classifyMarkup(sim, options = {}) {
   const config = sim.config || {};
   const categories = config.categories || [];
   const items = config.items || [];
-  return `<section class="lesson-simulation" id="lesson-simulation" data-sim-type="classify"><p class="eyebrow">Hoạt động tương tác</p><h2>${escape(config.title || 'Phân loại tình huống')}</h2><p class="sim-question">${escape(sim.question || '')}</p><ol class="sim-classify-list">${items.map((item, index) => `<li data-classify-item="${index}"><p>${escape(item.text)}</p><div class="sim-classify-actions">${categories.map((category, categoryIndex) => `<button type="button" class="button button-ghost" data-classify-choice="${index}:${categoryIndex}">${escape(category)}</button>`).join('')}</div><p class="sim-classify-feedback" data-classify-feedback="${index}" aria-live="polite"></p></li>`).join('')}</ol><p class="sim-classify-score" data-classify-score>Đã trả lời 0/${items.length} tình huống.</p><p class="simulation-assumption">Giả định: các tình huống được xây dựng giả định phục vụ học tập.</p></section>`;
+  const anchorId = options.anchorId || 'lesson-simulation';
+  return `<section class="lesson-simulation" id="${escape(anchorId)}" data-sim-type="classify"><p class="eyebrow">Hoạt động tương tác</p><h3>${escape(config.title || 'Phân loại tình huống')}</h3><p class="sim-question">${escape(sim.question || '')}</p><ol class="sim-classify-list">${items.map((item, index) => `<li data-classify-item="${index}"><p>${escape(item.text)}</p><div class="sim-classify-actions">${categories.map((category, categoryIndex) => `<button type="button" class="button button-ghost" data-classify-choice="${index}:${categoryIndex}">${escape(category)}</button>`).join('')}</div><p class="sim-classify-feedback" data-classify-feedback="${index}" aria-live="polite"></p></li>`).join('')}</ol><p class="sim-classify-score" data-classify-score>Đã trả lời 0/${items.length} tình huống.</p><p class="simulation-assumption">Giả định: các tình huống được xây dựng giả định phục vụ học tập.</p></section>`;
 }
 
-function gameMarkup(sim) {
+function gameMarkup(sim, options = {}) {
   const config = sim.config || {};
   const rows = config.rows || ['Giữ giá cao', 'Giảm giá'];
   const cols = config.cols || ['Giữ giá cao', 'Giảm giá'];
   const payoffs = config.payoffs || [[[12, 12], [4, 16]], [[16, 4], [7, 7]]];
   const unit = config.unit || 'triệu đồng lợi nhuận/tháng';
-  return `<section class="lesson-simulation" id="lesson-simulation" data-sim-type="game-theory"><p class="eyebrow">Hoạt động tương tác</p><h2>${escape(config.title || 'Ma trận lợi ích 2×2')}</h2><p class="sim-question">${escape(sim.question || '')}</p><div class="sim-game-grid" role="table" aria-label="Ma trận lợi ích">${rows.map((row, rowIndex) => `<div class="sim-game-row">${cols.map((col, colIndex) => { const payoff = payoffs[rowIndex][colIndex]; return `<div class="sim-game-cell" data-game-row="${rowIndex}" data-game-col="${colIndex}"><span>Quán A: ${escape(row)} · Quán B: ${escape(col)}</span><strong>(${escape(payoff[0])}; ${escape(payoff[1])})</strong></div>`; }).join('')}</div>`).join('')}</div><div class="sim-game-controls"><label for="sim-game-a">Lựa chọn của quán A</label><select class="select-field" id="sim-game-a">${rows.map((row, index) => `<option value="${index}">${escape(row)}</option>`).join('')}</select><label for="sim-game-b">Lựa chọn của quán B</label><select class="select-field" id="sim-game-b">${cols.map((col, index) => `<option value="${index}">${escape(col)}</option>`).join('')}</select></div><div class="lesson-sim-results" data-sim-results></div><p id="lesson-sim-explanation" data-sim-explanation aria-live="polite"></p><p class="simulation-assumption">Đơn vị: ${escape(unit)}. Giả định mỗi quán chỉ quan tâm lợi nhuận của mình và biết lợi ích của đối thủ.</p></section>`;
+  const anchorId = options.anchorId || 'lesson-simulation';
+  const prefix = options.prefix || 'sim';
+  const selectAId = `${prefix}-game-a`;
+  const selectBId = `${prefix}-game-b`;
+  return `<section class="lesson-simulation" id="${escape(anchorId)}" data-sim-type="game-theory"><p class="eyebrow">Hoạt động tương tác</p><h3>${escape(config.title || 'Ma trận lợi ích 2×2')}</h3><p class="sim-question">${escape(sim.question || '')}</p><div class="sim-game-grid" role="table" aria-label="Ma trận lợi ích">${rows.map((row, rowIndex) => `<div class="sim-game-row">${cols.map((col, colIndex) => { const payoff = payoffs[rowIndex][colIndex]; return `<div class="sim-game-cell" data-game-row="${rowIndex}" data-game-col="${colIndex}"><span>Quán A: ${escape(row)} · Quán B: ${escape(col)}</span><strong>(${escape(payoff[0])}; ${escape(payoff[1])})</strong></div>`; }).join('')}</div>`).join('')}</div><div class="sim-game-controls"><label for="${escape(selectAId)}">Lựa chọn của quán A</label><select class="select-field" id="${escape(selectAId)}" data-sim-game-select="a">${rows.map((row, index) => `<option value="${index}">${escape(row)}</option>`).join('')}</select><label for="${escape(selectBId)}">Lựa chọn của quán B</label><select class="select-field" id="${escape(selectBId)}" data-sim-game-select="b">${cols.map((col, index) => `<option value="${index}">${escape(col)}</option>`).join('')}</select></div><div class="lesson-sim-results" data-sim-results></div><p class="lesson-sim-explanation" id="${escape(prefix)}-explanation" data-sim-explanation aria-live="polite"></p><p class="simulation-assumption">Đơn vị: ${escape(unit)}. Giả định mỗi quán chỉ quan tâm lợi nhuận của mình và biết lợi ích của đối thủ.</p></section>`;
 }
 
-export function simulationMarkup(sim) {
+export function simulationMarkup(sim, options = {}) {
   if (!sim || !sim.type) return '';
-  if (sim.type === 'classify') return classifyMarkup(sim);
-  if (sim.type === 'game-theory') return gameMarkup(sim);
+  if (sim.type === 'classify') return classifyMarkup(sim, options);
+  if (sim.type === 'game-theory') return gameMarkup(sim, options);
   const meta = SIM_META[sim.type];
   if (!meta) return '';
+  const anchorId = options.anchorId || 'lesson-simulation';
+  const prefix = options.prefix || 'sim';
   const config = sim.config || {};
   const values = {};
   meta.params.forEach(param => { values[param.id] = param.default; });
   const overrides = config.defaults || config;
   meta.params.forEach(param => { if (Object.prototype.hasOwnProperty.call(overrides, param.id)) values[param.id] = overrides[param.id]; });
-  return `<section class="lesson-simulation" id="lesson-simulation" data-sim-type="${escape(sim.type)}"><p class="eyebrow">Mô phỏng tương tác</p><h2>${escape(meta.title)}</h2><p class="sim-question">${escape(sim.question || '')}</p><div class="sim-controls">${controlsMarkup(meta.params, values)}</div><div class="sim-chart" data-sim-chart></div><div class="lesson-sim-results" data-sim-results></div><p id="lesson-sim-explanation" data-sim-explanation aria-live="polite"></p><button class="button button-ghost" type="button" data-sim-reset>Đặt lại</button><p class="simulation-assumption">Giả định: ${escape(sim.assumptions || 'Các yếu tố khác được giữ nguyên; số liệu là giả định phục vụ học tập.')}</p></section>`;
+  return `<section class="lesson-simulation" id="${escape(anchorId)}" data-sim-type="${escape(sim.type)}"><p class="eyebrow">Mô phỏng tương tác</p><h3>${escape(meta.title)}</h3><p class="sim-question">${escape(sim.question || '')}</p><div class="sim-controls">${controlsMarkup(meta.params, values, prefix)}</div><div class="sim-chart" data-sim-chart></div><div class="lesson-sim-results" data-sim-results></div><p class="lesson-sim-explanation" id="${escape(prefix)}-explanation" data-sim-explanation aria-live="polite"></p><button class="button button-ghost" type="button" data-sim-reset>Đặt lại</button><p class="simulation-assumption">Giả định: ${escape(sim.assumptions || 'Các yếu tố khác được giữ nguyên; số liệu là giả định phục vụ học tập.')}</p></section>`;
 }
 
-export function setupLessonSimulation(sim) {
-  const root = document.querySelector('#lesson-simulation');
+export function setupLessonSimulation(sim, rootElement) {
+  const root = rootElement || document.querySelector('#lesson-simulation');
   if (!root || !sim) return;
   if (sim.type === 'classify') { setupClassify(root, sim); return; }
   if (sim.type === 'game-theory') { setupGame(root, sim); return; }
@@ -547,8 +555,9 @@ function setupGame(root, sim) {
   const cols = config.cols || ['Giữ giá cao', 'Giảm giá'];
   const payoffs = config.payoffs || [[[12, 12], [4, 16]], [[16, 4], [7, 7]]];
   const nash = config.nash || [1, 1];
-  const selectA = root.querySelector('#sim-game-a');
-  const selectB = root.querySelector('#sim-game-b');
+  const selectA = root.querySelector('[data-sim-game-select="a"]');
+  const selectB = root.querySelector('[data-sim-game-select="b"]');
+  if (!selectA || !selectB) return;
   const results = root.querySelector('[data-sim-results]');
   const explanation = root.querySelector('[data-sim-explanation]');
   const update = () => {

@@ -132,6 +132,7 @@ for (const course of curriculum) {
       number: chapter.number,
       title: chapter.title,
       description: chapter.description,
+      video: chapter.video,
       lessonIds: items.map(item => item.id)
     };
     const nextChapter = course.chapters.find(item => item.number === chapter.number + 1);
