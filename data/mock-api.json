@@ -1,0 +1,22 @@
+{
+  "topics": [
+    { "id": 1, "title": "Cung và cầu", "category": "Kinh tế vi mô" },
+    { "id": 2, "title": "Can thiệp thị trường", "category": "Kinh tế vi mô" },
+    { "id": 3, "title": "Kinh tế vĩ mô cơ bản", "category": "Kinh tế vĩ mô" }
+  ],
+  "concepts": [
+    { "id": 1, "title": "Cân bằng thị trường", "description": "Mức giá tại đó lượng cầu bằng lượng cung.", "formula": "Qd = Qs", "example": "Qd = 100 − 2P; Qs = 20 + 2P; P* = 20.", "topicId": 1 }
+  ],
+  "graphs": [
+    { "id": 1, "topicId": 1, "type": "supply-demand", "demandIntercept": 100, "demandSlope": -2, "supplyIntercept": 20, "supplySlope": 2 }
+  ],
+  "simulations": [
+    { "id": 1, "title": "Tác động của thuế", "description": "Khảo sát phần thuế người mua và người bán gánh chịu.", "type": "tax", "demand": "Qd = 100 − 2P", "supply": "Qs = 20 + 2P", "explanation": "Thuế tạo khoảng chênh giữa giá mua và giá bán." }
+  ],
+  "exercises": [
+    { "id": 1, "title": "Tìm giá cân bằng", "question": "Cho Qd = 100 − 2P và Qs = 20 + 2P. Tìm P*.", "type": "calculation", "options": ["10", "20", "30", "40"], "correctAnswer": "20", "explanation": "Đặt Qd = Qs, suy ra 100 − 2P = 20 + 2P và P* = 20.", "difficulty": "Cơ bản", "topicId": 1 }
+  ],
+  "examSets": [],
+  "submissions": [],
+  "lessonProgress": []
+}

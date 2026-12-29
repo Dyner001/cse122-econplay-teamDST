@@ -4,15 +4,34 @@ import { setupSimulation } from './simulation.js';
 import { setupExercise, renderResults } from './exercise.js';
 import { normalizeText } from './storage.js';
 import { setupTextNormalization } from './text-normalization.js';
+import { initializeMockData, loadRemoteCollections } from './api.js';
 import { setupTeacher } from './teacher.js';
 import { setupAdmin } from './admin.js';
 import { setupStudentDashboard } from './dashboard.js';
 import { setupLearning } from './learning.js';
 import { accountMenuMarkup, setupAccountMenu, setupProfilePage } from './profile.js';
 
+try {
+  await initializeMockData();
+} catch (error) {
+  console.error('Không tải được Mock API:', error);
+}
 seedUsers();
 
 const page = document.body.dataset.page;
+const remoteDataByPage = {
+  'teacher-concepts': ['concepts'],
+  'teacher-exercises': ['exercises'],
+  'teacher-dashboard': ['concepts', 'exercises'],
+  'admin-dashboard': ['concepts', 'exercises'],
+  exercise: ['exercises']
+};
+const loadingMessage = document.querySelector('#concept-empty, #exercise-empty');
+if (loadingMessage && remoteDataByPage[page]) {
+  loadingMessage.textContent = 'Đang tải dữ liệu từ MockAPI.io…';
+  loadingMessage.hidden = false;
+}
+await loadRemoteCollections(remoteDataByPage[page] || []);
 
 function renderHeader() {
   const target = document.querySelector('[data-component="header"]');

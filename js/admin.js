@@ -1,3 +1,4 @@
+import { getCollectionRecords, getCollectionState } from './api.js';
 import { deleteRecord, getData, normalizeText, saveData, updateRecord } from './storage.js';
 
 const ROLE_LABELS = { student: 'Sinh viên', teacher: 'Giảng viên', admin: 'Quản trị viên' };
@@ -10,8 +11,8 @@ function renderAdminDashboard() {
   const stats = document.querySelector('#admin-stats');
   if (!stats) return;
   const users = getData('users', []);
-  const concepts = getData('concepts', []);
-  const exercises = getData('exercises', []);
+  const concepts = getCollectionRecords('concepts');
+  const exercises = getCollectionRecords('exercises');
   const simulations = getData('simulations', []);
   const submissions = getData('submissions', []);
   stats.innerHTML = [
@@ -19,8 +20,8 @@ function renderAdminDashboard() {
     ['Sinh viên', users.filter(user => user.role === 'student').length],
     ['Giảng viên', users.filter(user => user.role === 'teacher').length],
     ['Giảng viên chờ duyệt', users.filter(user => user.role === 'teacher' && user.status === 'pending').length],
-    ['Bài tập', exercises.length],
-    ['Khái niệm', concepts.length],
+    ['Bài tập', getCollectionState('exercises').status === 'error' ? '—' : exercises.length],
+    ['Khái niệm', getCollectionState('concepts').status === 'error' ? '—' : concepts.length],
     ['Mô phỏng', simulations.length]
   ].map(([label, value]) => `<article><span>${label}</span><strong>${value}</strong></article>`).join('');
   document.querySelector('#admin-role-breakdown').innerHTML = Object.entries(ROLE_LABELS).map(([role, label]) => {

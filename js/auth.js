@@ -1,4 +1,4 @@
-import { getData, saveData, normalizeData } from './storage.js';
+import { getData, hasData, saveData, normalizeData } from './storage.js';
 
 const DEMO_USERS = [
   { id: 1, name: 'Nguyễn Minh Anh', email: 'student@econplay.vn', password: '123456', role: 'student', status: 'active' },
@@ -7,7 +7,7 @@ const DEMO_USERS = [
 ];
 
 export function seedUsers() {
-  if (!getData('users', []).length) saveData('users', DEMO_USERS);
+  if (!hasData('users')) saveData('users', DEMO_USERS);
 }
 
 export function getCurrentUser() {

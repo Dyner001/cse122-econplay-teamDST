@@ -19,6 +19,7 @@
         <p class="eyebrow">Nội dung câu hỏi</p>
         <form id="exercise-form" class="editor-form">
           <input type="hidden" name="id">
+            <label for="exercise-title">Tiêu đề</label><input id="exercise-title" name="title" required>
           <label for="exercise-question-input">Câu hỏi</label><textarea id="exercise-question-input" name="question" rows="3" required></textarea>
           <label for="exercise-type">Dạng bài</label><select id="exercise-type" name="type"><option value="multiple-choice">Trắc nghiệm</option><option value="true-false">Đúng / Sai</option><option value="calculation">Tính toán</option><option value="graph">Đọc biểu đồ</option></select>
           <label for="exercise-topic">Chủ đề</label><select id="exercise-topic" name="topicId" data-topic-select></select>

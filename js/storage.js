@@ -13,6 +13,10 @@ export function normalizeData(value) {
   return value;
 }
 
+export function hasData(key) {
+  return localStorage.getItem(`${STORAGE_PREFIX}${key}`) !== null;
+}
+
 export function getData(key, fallback = []) {
   try {
     const stored = localStorage.getItem(`${STORAGE_PREFIX}${key}`);
